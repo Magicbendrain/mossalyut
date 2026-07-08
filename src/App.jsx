@@ -21,6 +21,7 @@ import {
   Sparkles, 
   ArrowRight,
   Send,
+  Menu,
   HelpCircle,
   Truck,
   CreditCard,
@@ -156,6 +157,9 @@ export default function App() {
 
   // Theme state
   const [theme, setTheme] = useState('dark');
+
+  // Mobile navigation drawer state
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Ref for drawer accessibility focus
   const cartDrawerRef = useRef(null);
@@ -447,13 +451,20 @@ export default function App() {
 
   // Prevent scrolling behind modal or drawer
   useEffect(() => {
-    if (isCartOpen || activeVideo || isCheckoutSuccess || isQuickConsultSuccess) {
+    if (isCartOpen || activeVideo || isCheckoutSuccess || isQuickConsultSuccess || isMobileMenuOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
     }
     return () => { document.body.style.overflow = 'unset'; };
-  }, [isCartOpen, activeVideo, isCheckoutSuccess, isQuickConsultSuccess]);
+  }, [isCartOpen, activeVideo, isCheckoutSuccess, isQuickConsultSuccess, isMobileMenuOpen]);
+
+  // Navigate from the mobile drawer and close it
+  const handleMobileNav = (page) => {
+    setCurrentPage(page);
+    setIsMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Navigate to catalog with specific tab
   const navigateToCatalog = (tabKey) => {
@@ -550,9 +561,82 @@ export default function App() {
               <ShoppingBag size={20} />
               {totalItemsCount > 0 && <span className="cart-badge">{totalItemsCount}</span>}
             </button>
+
+            <button 
+              className="icon-btn mobile-menu-btn"
+              onClick={() => setIsMobileMenuOpen(true)}
+              aria-label="Открыть меню навигации"
+              title="Меню"
+            >
+              <Menu size={20} />
+            </button>
           </div>
         </div>
       </header>
+
+      {/* MOBILE NAVIGATION DRAWER */}
+      {isMobileMenuOpen && (
+        <>
+          <div className="mobile-nav-overlay" onClick={() => setIsMobileMenuOpen(false)} />
+          <nav className="mobile-nav-drawer" aria-label="Мобильное меню" role="dialog" aria-modal="true">
+            <div className="mobile-nav-header">
+              <div className="logo-text" style={{ fontSize: '1.3rem' }}>
+                МОССАЛЮТ
+                <span className="logo-sub">Салюты & Фейерверки</span>
+              </div>
+              <button className="btn-close" onClick={() => setIsMobileMenuOpen(false)} aria-label="Закрыть меню">
+                <X size={24} />
+              </button>
+            </div>
+            <div className="mobile-nav-links">
+              <button 
+                className={`mobile-nav-link ${currentPage === 'home' ? 'active' : ''}`}
+                onClick={() => handleMobileNav('home')}
+              >
+                <Sparkles size={18} />
+                Главная
+              </button>
+              <button 
+                className={`mobile-nav-link ${currentPage === 'catalog' ? 'active' : ''}`}
+                onClick={() => handleMobileNav('catalog')}
+              >
+                <ShoppingBag size={18} />
+                Каталог товаров
+              </button>
+              <button 
+                className={`mobile-nav-link ${currentPage === 'events' ? 'active' : ''}`}
+                onClick={() => handleMobileNav('events')}
+              >
+                <Play size={18} />
+                Организация шоу
+              </button>
+              <button 
+                className="mobile-nav-link"
+                onClick={() => {
+                  setCurrentPage('home');
+                  setIsMobileMenuOpen(false);
+                  setTimeout(() => {
+                    document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth' });
+                  }, 100);
+                }}
+              >
+                <Star size={18} />
+                Отзывы
+              </button>
+            </div>
+            <div className="mobile-nav-footer">
+              <a href="tel:+79855455800" className="mobile-nav-contact">
+                <Phone size={16} />
+                +7 (985) 545-58-00
+              </a>
+              <div className="mobile-nav-contact">
+                <Clock size={16} />
+                09:00 – 22:00 ежедневно
+              </div>
+            </div>
+          </nav>
+        </>
+      )}
 
       {/* SPA PAGE CONTENT SELECTOR */}
       <div id="main-content">
@@ -564,18 +648,45 @@ export default function App() {
           <>
             {/* HERO BANNER SECTION */}
             <section className="hero-section" aria-label="Приветственный баннер">
+              <div className="hero-sparks" aria-hidden="true">
+                <span className="hero-spark s1" />
+                <span className="hero-spark s2" />
+                <span className="hero-spark s3" />
+                <span className="hero-spark s4" />
+                <span className="hero-spark s5" />
+                <span className="hero-spark s6" />
+              </div>
               <div className="hero-content">
+                <span className="hero-badge">
+                  <Sparkles size={14} aria-hidden="true" />
+                  Сертифицированная пиротехника в Москве
+                </span>
                 <h1 className="hero-title">Искусство огненных шоу и фейерверков</h1>
                 <p className="hero-subtitle">
-                  Премиальная сертифицированная пиротехника в Москве. Экспресс-доставка, профессиональный запуск и организация праздников под ключ. Посетите наш шоурум на улице Маршала Федоренко, 12.
+                  Экспресс-доставка, профессиональный запуск и организация праздников под ключ. Посетите наш шоурум на улице Маршала Федоренко, 12.
                 </p>
                 <div className="hero-ctas">
                   <button className="btn-primary" onClick={() => setCurrentPage('catalog')}>
                     Перейти в каталог салютов
+                    <ArrowRight size={18} aria-hidden="true" />
                   </button>
                   <button className="btn-secondary" onClick={() => setCurrentPage('events')}>
                     Услуги пиротехников
                   </button>
+                </div>
+                <div className="hero-stats" role="list">
+                  <div className="hero-stat" role="listitem">
+                    <span className="hero-stat-value">500+</span>
+                    <span className="hero-stat-label">салютов в каталоге</span>
+                  </div>
+                  <div className="hero-stat" role="listitem">
+                    <span className="hero-stat-value">2 часа</span>
+                    <span className="hero-stat-label">экспресс-доставка</span>
+                  </div>
+                  <div className="hero-stat" role="listitem">
+                    <span className="hero-stat-value">4.9</span>
+                    <span className="hero-stat-label">рейтинг на Яндексе</span>
+                  </div>
                 </div>
               </div>
             </section>
@@ -816,13 +927,10 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="callout-map-container" style={{ flex: 1, minHeight: '320px', position: 'relative' }}>
+                <div className="callout-map-container">
                   <iframe 
                     src="https://yandex.ru/map-widget/v1/?ll=37.488872%2C55.881864&z=16&mode=search&text=%D0%9C%D0%BE%D1%81%D1%81%D0%B0%D0%BB%D1%8E%D1%82%20%D0%9C%D0%B0%D1%80%D1%88%D0%B0%D0%BB%D0%B0%20%D0%A4%D0%B5%D0%B4%D0%BE%D1%80%D0%B5%D0%BD%D0%BA%D0%BE%2012" 
-                    width="100%" 
-                    height="320px" 
-                    frameBorder="0" 
-                    style={{ border: 'none', borderRadius: '12px', display: 'block' }} 
+                    className="callout-map-iframe"
                     allowFullScreen={true}
                     title="Карта проезда к магазину Моссалют"
                   ></iframe>
@@ -839,7 +947,7 @@ export default function App() {
                 </p>
 
                 {isQuickConsultSuccess ? (
-                  <div style={{ gridColumn: 'span 4', textAlign: 'center', padding: '1rem', color: 'hsl(var(--accent-cyan))' }}>
+                  <div className="quick-consult-success">
                     <CheckCircle style={{ display: 'inline', marginRight: '0.5rem', verticalAlign: 'middle' }} />
                     <strong>Спасибо! Заявка успешно принята. Мы свяжемся с вами в ближайшее время.</strong>
                   </div>
@@ -871,10 +979,10 @@ export default function App() {
                     </div>
                     <button 
                       type="submit" 
-                      className="btn-primary" 
-                      style={{ padding: '0.8rem 2rem', height: 'fit-content' }}
+                      className="btn-primary quick-consult-submit" 
                       onClick={handleQuickConsultSubmit}
                     >
+                      <Send size={16} aria-hidden="true" />
                       Заказать звонок
                     </button>
                   </>
