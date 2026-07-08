@@ -3,27 +3,27 @@
   --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Outfit', sans-serif;
 
-  /* Color Palette - Premium Dark Theme-first HSL */
-  --bg-main: 224 32% 6%;
-  --bg-surface: 224 28% 10%;
-  --bg-surface-glow: 224 28% 14%;
-  --border-color: 224 20% 18%;
-  --border-glow: 260 80% 65%;
+  /* Color Palette - Calm premium dark HSL (muted, non-neon) */
+  --bg-main: 228 18% 8%;
+  --bg-surface: 228 16% 12%;
+  --bg-surface-glow: 228 16% 16%;
+  --border-color: 228 12% 20%;
+  --border-glow: 250 40% 60%;
 
   /* Foreground / Text */
   --text-primary: 0 0% 98%;
-  --text-secondary: 220 14% 75%;
-  --text-muted: 220 10% 55%;
+  --text-secondary: 224 12% 76%;
+  --text-muted: 224 8% 56%;
 
-  /* Brand Accents */
-  --accent-purple: 270 85% 60%;
-  --accent-pink: 325 90% 55%;
-  --accent-cyan: 185 95% 48%;
-  --accent-gold: 42 95% 55%;
+  /* Brand Accents - restrained, noble tones */
+  --accent-purple: 250 42% 56%;
+  --accent-pink: 258 34% 62%;
+  --accent-cyan: 205 50% 52%;
+  --accent-gold: 38 55% 55%;
 
   /* Interactive States */
-  --accent-purple-hover: 270 85% 65%;
-  --focus-ring: 185 95% 48%;
+  --accent-purple-hover: 250 42% 62%;
+  --focus-ring: 205 50% 52%;
 
   /* Border Radius */
   --radius-sm: 6px;
@@ -37,33 +37,40 @@
   --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Shadows & Glows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.8);
-  --glow-purple: 0 0 20px hsla(var(--accent-purple), 0.35);
-  --glow-pink: 0 0 20px hsla(var(--accent-pink), 0.35);
-  --glow-cyan: 0 0 20px hsla(var(--accent-cyan), 0.35);
-  --glow-gold: 0 0 20px hsla(var(--accent-gold), 0.35);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.55);
+  --glow-purple: 0 6px 18px hsla(var(--accent-purple), 0.18);
+  --glow-pink: 0 6px 18px hsla(var(--accent-pink), 0.18);
+  --glow-cyan: 0 6px 18px hsla(var(--accent-cyan), 0.18);
+  --glow-gold: 0 6px 18px hsla(var(--accent-gold), 0.18);
 }
 
-/* Light Mode Overrides (if the user switches, though we default to dark for the fireworks look) */
+/* Light Mode (default) - warm, airy, minimal */
 [data-theme="light"] {
-  --bg-main: 220 20% 97%;
+  --bg-main: 40 30% 98%;
   --bg-surface: 0 0% 100%;
-  --bg-surface-glow: 220 20% 93%;
-  --border-color: 220 15% 88%;
-  
-  --text-primary: 224 32% 10%;
-  --text-secondary: 224 15% 30%;
-  --text-muted: 224 10% 50%;
-  
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.12);
-  --glow-purple: 0 0 20px hsla(var(--accent-purple), 0.15);
-  --glow-pink: 0 0 20px hsla(var(--accent-pink), 0.15);
-  --glow-cyan: 0 0 20px hsla(var(--accent-cyan), 0.15);
-  --glow-gold: 0 0 20px hsla(var(--accent-gold), 0.15);
+  --bg-surface-glow: 40 20% 94%;
+  --border-color: 40 12% 88%;
+
+  --text-primary: 230 22% 14%;
+  --text-secondary: 230 12% 34%;
+  --text-muted: 230 8% 50%;
+
+  --accent-purple: 250 38% 46%;
+  --accent-pink: 258 30% 52%;
+  --accent-cyan: 205 55% 40%;
+  --accent-gold: 38 55% 46%;
+  --accent-purple-hover: 250 38% 52%;
+  --focus-ring: 205 55% 40%;
+
+  --shadow-sm: 0 2px 8px rgba(30, 32, 50, 0.05);
+  --shadow-md: 0 8px 24px -4px rgba(30, 32, 50, 0.08);
+  --shadow-lg: 0 16px 40px -8px rgba(30, 32, 50, 0.12);
+  --glow-purple: 0 6px 18px hsla(var(--accent-purple), 0.14);
+  --glow-pink: 0 6px 18px hsla(var(--accent-pink), 0.14);
+  --glow-cyan: 0 6px 18px hsla(var(--accent-cyan), 0.14);
+  --glow-gold: 0 6px 18px hsla(var(--accent-gold), 0.14);
 }
 
 /* Global Reset */
@@ -137,10 +144,10 @@ h1, h2, h3, h4, h5, h6 {
 
 @keyframes pulseGlow {
   0%, 100% {
-    box-shadow: 0 0 15px hsla(var(--accent-purple), 0.3);
+    box-shadow: 0 4px 14px hsla(var(--accent-purple), 0.15);
   }
   50% {
-    box-shadow: 0 0 30px hsla(var(--accent-purple), 0.6);
+    box-shadow: 0 6px 22px hsla(var(--accent-purple), 0.28);
   }
 }
 

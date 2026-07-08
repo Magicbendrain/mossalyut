@@ -156,7 +156,11 @@ export default function App() {
   const [footerInfoTab, setFooterInfoTab] = useState('delivery');
 
   // Theme state
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState('light');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   // Mobile navigation drawer state
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -166,9 +170,7 @@ export default function App() {
 
   // Toggle Theme
   const toggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-    document.documentElement.setAttribute('data-theme', nextTheme);
+    setTheme(theme === 'dark' ? 'light' : 'dark');
   };
 
   // Helper: parse video URLs for modal player
