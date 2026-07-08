@@ -8,8 +8,8 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(circle at 50% 0%, hsla(var(--accent-purple), 0.1) 0%, transparent 50%),
-              radial-gradient(circle at 100% 60%, hsla(var(--accent-cyan), 0.05) 0%, transparent 40%),
+  background: radial-gradient(circle at 50% 0%, hsla(var(--accent-purple), 0.06) 0%, transparent 50%),
+              radial-gradient(circle at 100% 60%, hsla(var(--accent-cyan), 0.03) 0%, transparent 40%),
               hsl(var(--bg-main));
   transition: background var(--transition-normal);
 }
@@ -85,8 +85,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--glow-purple);
-  animation: float 4s ease-in-out infinite;
+  box-shadow: var(--shadow-sm);
 }
 
 .logo-icon {
@@ -145,11 +144,11 @@
 }
 
 .nav-link:hover {
-  color: white;
+  color: hsl(var(--text-primary));
 }
 
 .nav-link.active {
-  color: white;
+  color: hsl(var(--text-primary));
 }
 
 .nav-link.active::after {
@@ -417,10 +416,10 @@ a.mobile-nav-contact:hover {
 /* Main Hero section */
 .hero-section {
   position: relative;
-  padding: 6.5rem 2rem;
+  padding: clamp(4rem, 10vw, 8rem) 2rem;
   text-align: center;
   overflow: hidden;
-  background: radial-gradient(circle at center, hsla(var(--accent-purple), 0.15) 0%, transparent 60%);
+  background: radial-gradient(circle at center, hsla(var(--accent-purple), 0.06) 0%, transparent 60%);
   margin-bottom: 2rem;
 }
 
@@ -439,12 +438,7 @@ a.mobile-nav-contact:hover {
 }
 
 .hero-spark {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  opacity: 0.7;
-  animation: sparkFloat 6s ease-in-out infinite;
+  display: none;
 }
 
 .hero-spark.s1 { top: 18%; left: 12%; background: hsl(var(--accent-pink)); box-shadow: 0 0 12px hsl(var(--accent-pink)); animation-delay: 0s; }
@@ -593,7 +587,7 @@ a.mobile-nav-contact:hover {
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 30px hsla(var(--accent-purple), 0.6);
+  box-shadow: 0 10px 24px hsla(var(--accent-purple), 0.28);
 }
 
 .btn-primary:active {
@@ -628,7 +622,7 @@ a.mobile-nav-contact:hover {
 .landing-section {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 4rem 2rem;
+  padding: clamp(4rem, 8vw, 6rem) 2rem;
   width: 100%;
 }
 
@@ -1084,7 +1078,7 @@ a.mobile-nav-contact:hover {
   font-size: 1.1rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
-  color: white;
+  color: hsl(var(--text-primary));
 }
 
 .step-desc {
@@ -1222,7 +1216,7 @@ a.mobile-nav-contact:hover {
 }
 
 .main-tab.active {
-  color: white;
+  color: hsl(var(--text-primary));
   background: hsl(var(--bg-surface-glow));
   box-shadow: var(--shadow-md), inset 0 1px 0 hsla(0, 0%, 100%, 0.1);
   border: 1px solid hsla(var(--accent-purple), 0.4);
@@ -1346,7 +1340,7 @@ a.mobile-nav-contact:hover {
   border-radius: var(--radius-sm);
   border: 1px solid hsl(var(--border-color));
   background: hsl(var(--bg-main));
-  color: white;
+  color: hsl(var(--text-primary));
   font-family: inherit;
   font-size: 0.85rem;
 }
@@ -1384,7 +1378,7 @@ a.mobile-nav-contact:hover {
   border-radius: var(--radius-sm);
   border: 1px solid hsl(var(--border-color));
   background: hsl(var(--bg-main));
-  color: white;
+  color: hsl(var(--text-primary));
   font-family: inherit;
   font-size: 0.85rem;
   cursor: pointer;
@@ -2799,16 +2793,14 @@ a.mobile-nav-contact:hover {
 
 /* App background */
 [data-theme="light"] .app-container {
-  background: radial-gradient(circle at 50% 0%, hsla(var(--accent-purple), 0.05) 0%, transparent 50%),
-              radial-gradient(circle at 100% 60%, hsla(var(--accent-cyan), 0.02) 0%, transparent 40%),
-              hsl(var(--bg-main)) !important;
+  background: hsl(var(--bg-main)) !important;
 }
 
 /* Logo text gradient */
 [data-theme="light"] .logo-text {
-  background: linear-gradient(to right, hsl(var(--text-primary)), hsl(var(--accent-pink))) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+  background: none !important;
+  -webkit-text-fill-color: hsl(var(--text-primary)) !important;
+  color: hsl(var(--text-primary)) !important;
 }
 
 /* Navigation Hover/Active link contrast */
@@ -2819,9 +2811,9 @@ a.mobile-nav-contact:hover {
 
 /* Hero title contrast */
 [data-theme="light"] .hero-title {
-  background: linear-gradient(to right, hsl(var(--text-primary)), hsl(var(--accent-pink)), hsl(var(--accent-purple))) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+  background: none !important;
+  -webkit-text-fill-color: hsl(var(--text-primary)) !important;
+  color: hsl(var(--text-primary)) !important;
 }
 
 /* Convenience cards */
@@ -2845,15 +2837,15 @@ a.mobile-nav-contact:hover {
 
 /* Teaser card backgrounds (using specific pastel colors for readability) */
 [data-theme="light"] .teaser-card.day {
-  background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%) !important;
+  background: linear-gradient(135deg, #f3f7fa 0%, #e2ecf3 100%) !important;
   border-color: hsla(var(--accent-cyan), 0.2) !important;
 }
 [data-theme="light"] .teaser-card.night {
-  background: linear-gradient(135deg, #f9f0ff 0%, #d3adf7 100%) !important;
+  background: linear-gradient(135deg, #f5f4f9 0%, #e7e4f1 100%) !important;
   border-color: hsla(var(--accent-purple), 0.2) !important;
 }
 [data-theme="light"] .teaser-card.events {
-  background: linear-gradient(135deg, #fffbe6 0%, #ffe58f 100%) !important;
+  background: linear-gradient(135deg, #faf7ef 0%, #f0e9d8 100%) !important;
   border-color: hsla(var(--accent-gold), 0.2) !important;
 }
 [data-theme="light"] .teaser-card {
@@ -2971,7 +2963,7 @@ a.mobile-nav-contact:hover {
   border: none !important;
 }
 [data-theme="light"] .video-fallback-inline {
-  background: linear-gradient(135deg, #fffbe6 0%, #ffe58f 100%) !important;
+  background: linear-gradient(135deg, #faf7ef 0%, #f0e9d8 100%) !important;
   border-color: hsla(var(--accent-gold), 0.5) !important;
 }
 [data-theme="light"] .video-fallback-inline span {
